@@ -1,0 +1,30 @@
+
+name: Integración continua
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+jobs:
+  comprobar:
+    name: comprobar
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar html-validate
+        run: npm install -g html-validate
+
+      - name: Validar HTML
+        run: find . -name "*.html" -not -path "./.git/*" -print0 | xargs -0 -r html-validate
